@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบ C: Zen Portal Hub | Miyawaki Forest School</title>
+  <link rel="icon" type="image/png" href="/media/brand/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --washi: #f5f2ea;
+      --paper: #fcfbf7;
+      --hinoki: #ece6d9;
+      --sumi: #1b221d;
+      --sumi-soft: #434e46;
+      --stone: #636c65;
+      --koke: #2b4534;
+      --koke-deep: #14241a;
+      --mist: #dbe4d8;
+      --line: #d9d2c3;
+      --serif: "Noto Serif Thai", "Shippori Mincho", serif;
+      --sans: "IBM Plex Sans Thai", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); color: var(--sumi); background: var(--washi); line-height: 1.75; overflow-x: hidden; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; line-height: 1.35; }
+    p { margin: 0; }
+    .wrap { width: min(100% - 32px, 1180px); margin-inline: auto; }
+    @media (min-width: 768px) { .wrap { width: min(100% - 48px, 1180px); } }
+
+    .mockup-ribbon {
+      background: var(--koke-deep); color: var(--washi); font-size: 0.78rem;
+      padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+    }
+    .mockup-ribbon__links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mockup-ribbon__links a {
+      padding: 3px 10px; border: 1px solid rgba(245,242,234,0.28); border-radius: 999px; font-size: 0.74rem;
+    }
+    .mockup-ribbon__links a.active { background: var(--washi); color: var(--koke-deep); border-color: var(--washi); font-weight: 600; }
+
+    /* Ultra-Minimal Header (Logo + Language Always Visible + Single CTA) */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(245, 242, 234, 0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line); padding: 12px 0;
+    }
+    .topbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 34px; height: 34px; border-radius: 50%; }
+    .brand strong { font-family: var(--serif); font-size: 0.96rem; }
+    .lang { display: inline-flex; gap: 4px; font-size: 0.74rem; }
+    .lang a { padding: 4px 8px; border-radius: 4px; color: var(--stone); }
+    .lang a.active { background: var(--koke-deep); color: var(--washi); }
+
+    /* Serene Centered Opening (1 Screen) */
+    .opening {
+      padding-block: clamp(36px, 7vw, 72px) clamp(28px, 5vw, 48px);
+      text-align: center;
+    }
+    .opening__tag { font-size: 0.8rem; letter-spacing: 0.14em; color: var(--koke); margin-bottom: 12px; }
+    .opening h1 { font-size: clamp(2rem, 5vw, 3.5rem); max-width: 18ch; margin-inline: auto; }
+    .opening p { color: var(--sumi-soft); max-width: 52ch; margin: 14px auto 26px; font-size: 1rem; }
+    .opening__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+      padding: 10px 24px; border-radius: 4px; background: var(--koke-deep); color: var(--washi);
+      border: 1px solid var(--koke-deep); font-size: 0.9rem; font-weight: 500;
+    }
+    .btn:hover { background: var(--koke); }
+    .btn--ghost { background: var(--paper); color: var(--sumi); border-color: var(--line); }
+    .btn--ghost:hover { border-color: var(--sumi); }
+
+    /* 4 Giant Gateway Cards — Cleanest Way to Explore 132 Pages */
+    .portal-grid {
+      display: grid; gap: 18px; padding-bottom: 48px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) { .portal-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .portal-card {
+      position: relative; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;
+      transition: border-color 200ms, transform 200ms;
+    }
+    .portal-card:hover { border-color: var(--koke-deep); transform: translateY(-2px); }
+    .portal-card__media { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+    .portal-card__media img { width: 100%; height: 100%; object-fit: cover; }
+    .portal-card__num {
+      position: absolute; top: 14px; left: 14px; background: rgba(20, 36, 26, 0.85);
+      color: var(--washi); padding: 4px 10px; font-size: 0.74rem; letter-spacing: 0.14em; border-radius: 4px;
+    }
+    .portal-card__body { padding: clamp(18px, 3vw, 28px); display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .portal-card__body h2 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); }
+    .portal-card__body p { font-size: 0.9rem; color: var(--sumi-soft); }
+    .portal-card__links {
+      margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .portal-card__links a {
+      font-size: 0.82rem; padding: 5px 12px; background: var(--washi); border: 1px solid var(--line);
+      border-radius: 999px; color: var(--koke-deep);
+    }
+    .portal-card__links a:hover { background: var(--koke-deep); color: var(--washi); border-color: var(--koke-deep); }
+
+    /* Compact Canopy Impact Band */
+    .impact-band {
+      background: var(--koke-deep); color: var(--washi); padding: clamp(32px, 5vw, 52px) 0;
+    }
+    .impact-band__grid {
+      display: grid; gap: 20px; text-align: center;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .impact-band strong { display: block; font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 3rem); font-weight: 400; }
+    .impact-band span { font-size: 0.8rem; color: var(--mist); }
+
+    /* Compact Upcoming + Contact Footer */
+    .bottom-strip {
+      padding: 40px 0; border-top: 1px solid var(--line); background: var(--paper);
+    }
+    .bottom-strip__grid { display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 768px) { .bottom-strip__grid { grid-template-columns: 1.2fr 0.8fr; } }
+    .footer-min {
+      background: var(--hinoki); border-top: 1px solid var(--line); padding: 24px 0;
+      font-size: 0.82rem; color: var(--sumi-soft);
+    }
+    .footer-min__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  </style>
+</head>
+<body>
+  <div class="mockup-ribbon">
+    <span><strong>Mockup แบบ C:</strong> Zen Portal Hub (หน้าแรกโล่ง กระชับ จบใน 3 จอ)</span>
+    <div class="mockup-ribbon__links">
+      <a href="/mockups/">เทียบทั้ง 3 แบบ</a>
+      <a href="/mockups/option-a.html">แบบ A</a>
+      <a href="/mockups/option-b.html">แบบ B</a>
+      <a class="active" href="/mockups/option-c.html">แบบ C</a>
+      <a href="/th/">เวอร์ชันปัจจุบัน</a>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="/th/">
+        <img src="/media/brand/mfs-logo-tree-128.png" alt="MFS">
+        <strong>Miyawaki Forest School</strong>
+      </a>
+      <div class="lang" aria-label="เลือกภาษา">
+        <a class="active" href="/th/">ไทย</a>
+        <a href="/en/">EN</a>
+        <a href="/zh/">中文</a>
+        <a href="/ja/">日本語</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="opening wrap">
+      <p class="opening__tag">โรงเรียนสอนปลูกป่ามิยาวากิ · วัดไร่เชิญตะวัน เชียงราย</p>
+      <h1>ปลูกป่า = ปลูกสันติภาพ</h1>
+      <p>ศูนย์เรียนรู้การฟื้นฟูผืนป่าด้วยวิธีมิยาวากิบนฐานของธรรมะ เลือกหัวข้อที่ต้องการสำรวจด้านล่างได้ทันทีโดยไม่ต้องเลื่อนหน้ายาว</p>
+      <div class="opening__actions">
+        <a class="btn" href="https://forms.gle/1rUrra6g7MdmVEv57" target="_blank" rel="noopener">สมัครเรียนปี 2570 ↗</a>
+        <a class="btn btn--ghost" href="/th/programs/schedule/">ดูกำหนดการอบรม</a>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="portal-grid">
+        <article class="portal-card">
+          <div class="portal-card__media">
+            <img src="/media/photos/Onsite.webp" alt="หลักสูตร">
+            <span class="portal-card__num">01 · เรียนรู้</span>
+          </div>
+          <div class="portal-card__body">
+            <h2>หลักสูตรอบรม &amp; กำหนดการ 2570</h2>
+            <p>เปิดสอนทั้งแบบ Onsite ลงมือปลูกจริง ณ ไร่เชิญตะวัน และแบบ Online เรียนได้จากทุกพื้นที่ พร้อมอีบุ๊กประกอบการเรียนรู้</p>
+            <div class="portal-card__links">
+              <a href="/th/programs/onsite/">หลักสูตร Onsite</a>
+              <a href="/th/programs/online/">หลักสูตร Online</a>
+              <a href="/th/programs/schedule/">กำหนดการ</a>
+              <a href="/th/programs/ebooks/">อีบุ๊ก</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="portal-card">
+          <div class="portal-card__media">
+            <img src="/media/photos/mfs-forest-guided-learning.webp" alt="ปรัชญา">
+            <span class="portal-card__num">02 · ปรัชญา &amp; โรงเรียน</span>
+          </div>
+          <div class="portal-card__body">
+            <h2>ปลูกธรรม · ปลูกป่า · สันติภาพ ๖ มิติ</h2>
+            <p>เรื่องราวการก่อตั้งโดยพระเมธีวชิโรดม (ว.วชิรเมธี) วัตถุประสงค์สามประการ และปรัชญาสันติภาพ 6 มิติ</p>
+            <div class="portal-card__links">
+              <a href="/th/about/">เกี่ยวกับโรงเรียน</a>
+              <a href="/th/about/founder/">ผู้ก่อตั้ง</a>
+              <a href="/th/peace/">สันติภาพ 6 มิติ</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="portal-card">
+          <div class="portal-card__media">
+            <img src="/media/photos/seed-and-seedling-bank.jpeg" alt="ธนาคารเมล็ดพันธุ์">
+            <span class="portal-card__num">03 · ระบบนิเวศ &amp; ความยั่งยืน</span>
+          </div>
+          <div class="portal-card__body">
+            <h2>ธนาคารเมล็ดพันธุ์ &amp; UN SDGs (10/17)</h2>
+            <p>แหล่งรวบรวมเมล็ดพันธุ์ไม้พื้นถิ่น 211 ชนิดพันธุ์ แปลงเพาะกล้า และความเชื่อมโยงกับเป้าหมายการพัฒนาที่ยั่งยืน 10 ข้อ</p>
+            <div class="portal-card__links">
+              <a href="/th/seed-bank/">ธนาคารเมล็ดพันธุ์</a>
+              <a href="/th/sdgs/">UN SDGs 10 ข้อ</a>
+              <a href="/th/join/">ร่วมงานกับเรา</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="portal-card">
+          <div class="portal-card__media">
+            <img src="/media/news/watershed-forest-ordination-phayao-2026.webp" alt="ข่าวสาร">
+            <span class="portal-card__num">04 · กิจกรรม &amp; สื่อ</span>
+          </div>
+          <div class="portal-card__body">
+            <h2>กิจกรรม ข่าวสาร และคลังภาพ</h2>
+            <p>ติดตามความเคลื่อนไหว พิธีบวชป่าต้นน้ำ สวนสันติภาพ เวทีวิชาการนานาชาติ SX2026 และภาพบรรยากาศการเรียนรู้</p>
+            <div class="portal-card__links">
+              <a href="/th/news/">ข่าวทั้งหมด (16 เรื่อง)</a>
+              <a href="/th/gallery/">คลังภาพ</a>
+              <a href="/th/contact/">ติดต่อโรงเรียน</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="impact-band">
+      <div class="wrap impact-band__grid">
+        <div><strong>22,620</strong><span>จำนวนกล้าไม้ ณ ไร่เชิญตะวัน</span></div>
+        <div><strong>211</strong><span>จำนวนชนิดพันธุ์พื้นถิ่น</span></div>
+        <div><strong>9,210</strong><span>พื้นที่ปลูก (ตร.ม.)</span></div>
+      </div>
+    </section>
+
+    <section class="bottom-strip">
+      <div class="wrap bottom-strip__grid">
+        <div>
+          <p style="font-size:0.78rem;color:var(--koke);letter-spacing:0.1em;margin-bottom:4px;">กิจกรรมที่กำลังจะมาถึง</p>
+          <h2 style="font-size:1.35rem;margin-bottom:6px;">การท่องเที่ยวเชิงนิเวศอย่างยั่งยืน · 13 กุมภาพันธ์ 2570</h2>
+          <p style="font-size:0.9rem;color:var(--sumi-soft);">ณ ไร่เชิญตะวัน ต.ห้วยสัก อ.เมือง จ.เชียงราย · โทร 081-727-3961, 065-662-4199</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;">
+          <a class="btn" href="https://forms.gle/1rUrra6g7MdmVEv57" target="_blank" rel="noopener">สมัครเข้าร่วม ↗</a>
+          <a class="btn btn--ghost" href="/th/contact/">ติดต่อสอบถาม</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-min">
+    <div class="wrap footer-min__inner">
+      <span>© โรงเรียนสอนปลูกป่ามิยาวากิ 2027 · miyawakiforestschool@gmail.com</span>
+      <span><a href="/th/privacy/">นโยบายความเป็นส่วนตัว</a> · <a href="https://www.facebook.com/MiyawakiForestSchool" target="_blank" rel="noopener">Facebook ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>
